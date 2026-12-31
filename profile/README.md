@@ -1,30 +1,41 @@
-# Coding Agent Protocol (CAP)
+<div align="center">
 
-**One protocol to drive every coding agent CLI.**
+# Say the idea. Get the screens.
 
-Coding agent CLIs are everywhere — [Claude Code](https://github.com/anthropics/claude-code), Codex CLI, Gemini CLI, and more keep shipping. But each one speaks its own dialect: different invocation flags, different session models, different streaming formats. Every web or desktop app that wants to orchestrate them has to integrate each agent one by one.
+**Blood Canvas is a design canvas you share with AI.**<br>
+It drafts, you decide, and every layer stays editable.
 
-**CAP fixes that.** It is an open, standard protocol that lets web and desktop applications discover, connect to, and operate any local coding agent CLI through a single interface.
+[**Try the demo →**](https://bloodcanvas.com)
 
-## How it works
+<a href="https://bloodcanvas.com"><img src="images/demo.gif" width="100%" alt="A chat asks for three screens. Eighteen AI cursors draw them on the canvas at the same time."></a>
 
-```
-┌─────────────────────┐         ┌──────────────────────────────┐
-│  Web / Desktop App  │  ◄CAP►  │  Local Listener (daemon)     │
-│  (client)           │         │  ├─ adapter: claude-code     │
-└─────────────────────┘         │  ├─ adapter: codex-cli       │
-                                │  └─ adapter: gemini-cli      │
-                                └──────────────────────────────┘
-```
+<sub>The demo on our website, sped up.</sub>
 
-- **Adapters** — a thin, uniform wrapper for each agent CLI, translating CAP messages into the agent's native commands and back.
-- **Listener** — a local daemon that detects which agent CLIs are installed and exposes them to clients over the protocol.
-- **Clients** — web apps and desktop software that create sessions, dispatch tasks, stream output, and manage agent lifecycles — without caring which agent is underneath.
+</div>
 
-## Status
+<br>
 
-🚧 **Early design phase.** The protocol spec and reference implementation are under active development in this organization. Watch this space — or open a discussion if you'd like to get involved.
+<table>
+<tr>
+<td width="50%"><img src="images/you-decide.png" alt="AI drafts. You decide. A candidate card changes one color, with buttons to use or discard it."></td>
+<td width="50%"><img src="images/models.png" alt="Pick your model. A wall of model names from many makers."></td>
+</tr>
+<tr>
+<td><b>AI drafts. You decide.</b><br>Select a layer and say what you want. Everything you did not select stays as it was.</td>
+<td><b>Pick your model.</b><br>Use the models you already have in Codex, Antigravity or Pi.</td>
+</tr>
+<tr>
+<td width="50%"><img src="images/500-editors.png" alt="500 editors. One project. Zero lost changes."></td>
+<td width="50%"><img src="images/250k-layers.png" alt="250,000 layers. One canvas."></td>
+</tr>
+<tr>
+<td><b>Edit together.</b><br>Load-tested with 500 simulated editors in one project. Every change was kept.</td>
+<td><b>Native and fast.</b><br>Written in <a href="https://github.com/anomalyco/blood">Blood</a>, from the engine to the last button.</td>
+</tr>
+</table>
+
+Made for people who build with AI and have no designer at hand. **The first public release is on its way.** How we measured is at the bottom of [bloodcanvas.com](https://bloodcanvas.com).
 
 ---
 
-*Building an agent CLI or an app that orchestrates one? We'd love your input on the spec.*
+**Also here:** [capd](https://github.com/bloodcanvas/capd), a daemon that finds the coding agents on your computer, such as Claude Code, Codex and Gemini, and opens them to web and desktop apps over the Coding Agent Protocol.
